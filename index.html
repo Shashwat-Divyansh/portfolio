@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shashwat — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+
+:root{
+  --bg:#0A0E14;
+  --surface:#121823;
+  --surface-2:#161D2A;
+  --line:#1E2733;
+  --line-soft:#19212d;
+  --text:#E6EDF3;
+  --muted:#828D9B;
+  --muted-dim:#5B6675;
+  --accent:#5BE3C6;       /* mint-cyan: CV overlay highlight */
+  --accent-2:#9C8CFA;     /* soft violet: landmark links */
+  --accent-glow:rgba(91,227,198,0.14);
+  --maxw:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Inter",system-ui,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+.mono{font-family:"JetBrains Mono",monospace}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(10,14,20,0.55);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, background .3s ease;
+}
+nav.scrolled{border-bottom:1px solid var(--line);background:rgba(10,14,20,0.85)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Space Grotesk";font-weight:600;font-size:16px;letter-spacing:-0.01em}
+.brand b{color:var(--accent)}
+.navlinks{display:flex;gap:28px}
+.navlinks a{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);transition:color .2s}
+.navlinks a:hover{color:var(--text)}
+.navlinks a::before{content:"";color:var(--accent);opacity:.6}
+@media(max-width:640px){.navlinks{display:none}}
+
+/* hero */
+header.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero::after{ /* vignette so text stays readable over the field */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 30% 45%, transparent 0%, rgba(10,14,20,0.65) 70%, var(--bg) 100%);
+}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-status{display:flex;align-items:center;gap:10px;margin-bottom:26px;opacity:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero-status span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+h1{
+  font-family:"Space Grotesk";font-weight:600;
+  font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-0.03em;
+  margin-bottom:22px;opacity:0;
+}
+h1 .accent{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--muted);max-width:560px;opacity:0}
+.hero-sub b{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;opacity:0}
+.btn{
+  font-family:"JetBrains Mono",monospace;font-size:13.5px;
+  padding:12px 22px;border-radius:7px;transition:all .22s ease;border:1px solid var(--line);
+}
+.btn.primary{background:var(--accent);color:#04140f;border-color:var(--accent);font-weight:500}
+.btn.primary:hover{box-shadow:0 0 24px var(--accent-glow);transform:translateY(-2px)}
+.btn.ghost{color:var(--text);background:transparent}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* hero load animation */
+.reveal-load{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* sections */
+section{padding:108px 0;position:relative}
+.section-head{margin-bottom:48px}
+.section-head .eyebrow{display:block;margin-bottom:14px}
+.section-head h2{font-family:"Space Grotesk";font-weight:600;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-0.02em}
+.divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);width:100%}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:52px;align-items:start}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:36px}}
+.about-grid p{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
+.about-grid p b{color:var(--text);font-weight:500}
+.fact{border-left:2px solid var(--line);padding:4px 0 4px 18px;margin-bottom:18px}
+.fact .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+.fact .v{font-size:.98rem;color:var(--text)}
+
+/* projects */
+.proj{
+  display:grid;grid-template-columns:auto 1fr;gap:28px;
+  border:1px solid var(--line);border-radius:14px;padding:30px;background:var(--surface);
+  margin-bottom:22px;transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.proj:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -24px var(--accent-glow)}
+.proj-no{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted-dim);padding-top:5px}
+.proj h3{font-family:"Space Grotesk";font-weight:600;font-size:1.5rem;letter-spacing:-0.01em;margin-bottom:8px}
+.proj .tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;display:inline-block}
+.proj p{color:var(--muted);margin-bottom:18px;max-width:62ch}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:4px 10px;background:var(--surface-2)}
+.proj-links{display:flex;gap:18px}
+.proj-links a{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.proj-links a:hover{color:var(--accent)}
+@media(max-width:560px){.proj{grid-template-columns:1fr;padding:24px}.proj-no{display:none}}
+
+/* github live */
+.repo-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.repo-status{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-dim)}
+.repo-status .live{color:var(--accent)}
+.repo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+@media(max-width:680px){.repo-grid{grid-template-columns:1fr}}
+.repo{
+  border:1px solid var(--line);border-radius:11px;padding:20px;background:var(--surface);
+  transition:border-color .22s ease,transform .22s ease;display:flex;flex-direction:column;min-height:128px;
+}
+.repo:hover{border-color:var(--accent-2);transform:translateY(-2px)}
+.repo-name{font-family:"Space Grotesk";font-weight:600;font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.repo-name svg{flex:0 0 auto;opacity:.6}
+.repo-desc{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:14px}
+.repo-meta{display:flex;align-items:center;gap:16px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-dim)}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--accent)}
+.skeleton{border:1px solid var(--line);border-radius:11px;padding:20px;min-height:128px;background:linear-gradient(100deg,var(--surface) 30%,var(--surface-2) 50%,var(--surface) 70%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.repo-fallback{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:11px;padding:24px;line-height:1.7}
+.repo-fallback b{color:var(--accent)}
+
+/* skills */
+.skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media(max-width:760px){.skill-cols{grid-template-columns:1fr;gap:24px}}
+.skill-col h4{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:16px}
+.skill-col ul{list-style:none}
+.skill-col li{padding:7px 0;border-bottom:1px solid var(--line-soft);color:var(--text);font-size:.96rem}
+.skill-col li:last-child{border-bottom:none}
+
+/* contact */
+.contact{text-align:center;padding-bottom:120px}
+.contact h2{font-family:"Space Grotesk";font-weight:600;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-0.02em;margin-bottom:18px}
+.contact h2 .accent{color:var(--accent)}
+.contact p{color:var(--muted);max-width:440px;margin:0 auto 34px}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
+footer .mono{font-size:12px;color:var(--muted-dim)}
+
+/* scroll reveal */
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.r.in{opacity:1;transform:translateY(0)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .r{opacity:1;transform:none}
+  .hero-status,h1,.hero-sub,.hero-cta{opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="brand">shashwat<b>.</b></div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#open-source">github</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="field"></canvas>
+  <div class="wrap">
+    <div class="hero-status reveal-load d1"><span class="dot"></span><span id="status-line">initializing pose graph...</span></div>
+    <h1 class="reveal-load d2">Building software<br>that's <span class="accent">honest about the gap.</span></h1>
+    <p class="hero-sub reveal-load d3">I'm <b id="name-inline">Shashwat</b>, a Computer Science undergrad who builds full-stack web apps and computer-vision tools. Currently going deep on the <b>MERN stack</b> and shipping real projects end to end.</p>
+    <div class="hero-cta reveal-load d4">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" id="cta-github" href="#" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head r"><span class="eyebrow">// 01 — about</span><h2>The short version</h2></div>
+    <div class="about-grid r">
+      <div>
+        <p>I'm a B.Tech Computer Science student at <b>GL Bajaj Institute of Technology and Management</b>, graduating in 2027. My focus right now is becoming genuinely good at full-stack development rather than collecting buzzwords.</p>
+        <p>That means building things that actually run: a medicine-comparison platform on the MERN stack, and a real-time posture tool using computer vision. I'd rather defend every line of code I've written than pad a list of frameworks I've only read about.</p>
+      </div>
+      <div>
+        <div class="fact"><div class="k">Focus</div><div class="v">Full-stack · MERN</div></div>
+        <div class="fact"><div class="k">Also into</div><div class="v">Computer vision · DSA</div></div>
+        <div class="fact"><div class="k">Education</div><div class="v">B.Tech CSE · GL Bajaj</div></div>
+        <div class="fact"><div class="k">Based in</div><div class="v">Delhi NCR, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head r"><span class="eyebrow">// 02 — projects</span><h2>Things I've built</h2></div>
+
+    <div class="proj r">
+      <div class="proj-no">01</div>
+      <div>
+        <span class="tag">Full-stack · MERN</span>
+        <h3>Dava Darpan</h3>
+        <p>A medicine comparison platform that helps people find affordable Jan Aushadhi generic alternatives to branded drugs. React front end with a Node / Express / MongoDB backend exposing a REST API for search and comparison.</p>
+        <div class="stack">
+          <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">REST API</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-repo" data-repo="dava-darpan" href="#" target="_blank" rel="noopener">⟶ Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj r">
+      <div class="proj-no">02</div>
+      <div>
+        <span class="tag">Computer vision · Python</span>
+        <h3>Nudge</h3>
+        <p>A real-time posture monitor that detects slouching from body-landmark geometry. Built with MediaPipe pose estimation and OpenCV, it tracks the nose-to-shoulder angle live from the webcam and nudges you when your posture drifts.</p>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">NumPy</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-repo" data-repo="nudge" href="#" target="_blank" rel="noopener">⟶ Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="open-source">
+  <div class="wrap">
+    <div class="section-head r">
+      <span class="eyebrow">// 03 — github</span>
+      <div class="repo-head">
+        <h2>Live from my repos</h2>
+        <div class="repo-status" id="repo-status"><span class="live">●</span> pulling latest...</div>
+      </div>
+    </div>
+    <div class="repo-grid r" id="repo-grid">
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head r"><span class="eyebrow">// 04 — toolkit</span><h2>What I work with</h2></div>
+    <div class="skill-cols r">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul><li>JavaScript</li><li>Python</li><li>C++</li><li>SQL</li><li>HTML / CSS</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Web & Backend</h4>
+        <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>REST APIs</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Tools & CS</h4>
+        <ul><li>Git & GitHub</li><li>MediaPipe / OpenCV</li><li>Data Structures & Algorithms</li><li>OOP · DBMS · OS</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap r">
+    <span class="eyebrow">// 05 — contact</span>
+    <h2 style="margin-top:14px">Let's <span class="accent">talk.</span></h2>
+    <p>Open to internships and roles where I can build real things and learn fast. The fastest way to reach me is email.</p>
+    <div class="contact-links">
+      <a class="btn primary" id="contact-email" href="#">Email me</a>
+      <a class="btn ghost" id="contact-github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" id="contact-linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">designed & built by Shashwat · <span id="year"></span></span>
+  </div>
+</footer>
+
+<script>
+
+const CONFIG = {
+  name:      "Shashwat Divyansh",                       // your display name
+  github:    "Shashwat-Divyansh",           // ← set your GitHub username
+  email:     "divyanshshaswat@gmail.com",         // ← double-check this spelling!
+  linkedin:  "https://www.linkedin.com/in/shashwat-divyansh-842847282/"  // ← your LinkedIn URL
+};
+
+
+// wire up config-driven links/text
+(function(){
+  document.getElementById("name-inline").textContent = CONFIG.name;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const gh = "https://github.com/" + CONFIG.github;
+  document.getElementById("cta-github").href = gh;
+  document.getElementById("contact-github").href = gh;
+  document.getElementById("contact-linkedin").href = CONFIG.linkedin;
+  document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
+  // project repo links default to your github; adjust hrefs to exact repos if names differ
+  document.querySelectorAll(".proj-repo").forEach(function(a){
+    a.href = gh + "/" + a.dataset.repo;
+  });
+})();
+
+// nav shadow on scroll
+const navEl = document.getElementById("nav");
+addEventListener("scroll", function(){ navEl.classList.toggle("scrolled", scrollY > 20); });
+
+// status line subtle typing
+(function(){
+  const el = document.getElementById("status-line");
+  const msgs = ["pose graph ready", "node count: 28", "tracking landmarks", "status: open to work"];
+  let i = 0;
+  setInterval(function(){ i = (i+1) % msgs.length; el.textContent = msgs[i]; }, 2600);
+})();
+
+// scroll reveal
+const io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold:0.14});
+document.querySelectorAll(".r").forEach(function(el){ io.observe(el); });
+
+/*  live GitHub repos  */
+(function(){
+  const grid = document.getElementById("repo-grid");
+  const status = document.getElementById("repo-status");
+  if(CONFIG.github === "your-github-username"){
+    status.innerHTML = '<span style="color:var(--muted-dim)">○</span> set your username in CONFIG';
+    grid.innerHTML = '<div class="repo-fallback">Set <b>CONFIG.github</b> to your GitHub username in the script, then your latest repositories will load here automatically — no backend needed.</div>';
+    return;
+  }
+  const langColors = {JavaScript:"#f1e05a",Python:"#3572A5",HTML:"#e34c26",CSS:"#563d7c",TypeScript:"#3178c6",Java:"#b07219","C++":"#f34b7d",C:"#555555",Shell:"#89e051"};
+  fetch("https://api.github.com/users/" + CONFIG.github + "/repos?sort=updated&per_page=100")
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(repos){
+      const list = repos.filter(function(r){ return !r.fork; })
+        .sort(function(a,b){ return (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)); })
+        .slice(0,6);
+      if(list.length === 0){ throw new Error("empty"); }
+      status.innerHTML = '<span class="live">●</span> ' + list.length + ' repos · live';
+      grid.innerHTML = list.map(function(r){
+        const c = langColors[r.language] || "#5BE3C6";
+        return '<a class="repo" href="'+r.html_url+'" target="_blank" rel="noopener">'
+          + '<div class="repo-name"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>'
+          + r.name + '</div>'
+          + '<div class="repo-desc">' + (r.description ? escapeHtml(r.description) : "No description yet.") + '</div>'
+          + '<div class="repo-meta">'
+          + (r.language ? '<span class="lang"><i style="background:'+c+'"></i>'+r.language+'</span>' : '')
+          + '<span>★ '+r.stargazers_count+'</span></div></a>';
+      }).join("");
+    })
+    .catch(function(){
+      status.innerHTML = '<span style="color:var(--muted-dim)">○</span> offline';
+      grid.innerHTML = '<div class="repo-fallback">Couldn\'t reach the GitHub API right now (it limits anonymous requests). Find my work directly at <b>github.com/'+CONFIG.github+'</b>.</div>';
+    });
+  function escapeHtml(s){ return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+})();
+
+/*  hero: pose-landmark field (echoes the Nudge project)   */
+(function(){
+  const canvas = document.getElementById("field");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = canvas.getContext("2d");
+  let w,h,nodes,raf,dpr;
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    init();
+  }
+  function init(){
+    const count = Math.min(34, Math.floor(w*h/26000));
+    nodes = [];
+    for(let i=0;i<count;i++){
+      nodes.push({
+        x:Math.random()*w, y:Math.random()*h,
+        vx:(Math.random()-0.5)*0.22, vy:(Math.random()-0.5)*0.22,
+        r:Math.random()*1.6+1.1
+      });
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<nodes.length;i++){
+      const a=nodes[i];
+      a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>w) a.vx*=-1;
+      if(a.y<0||a.y>h) a.vy*=-1;
+      for(let j=i+1;j<nodes.length;j++){
+        const b=nodes[j];
+        const dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+        if(d<140){
+          const o=(1-d/140)*0.5;
+          ctx.strokeStyle="rgba(156,140,250,"+o+")";
+          ctx.lineWidth=0.7;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    for(const n of nodes){
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(91,227,198,0.9)";
+      ctx.shadowColor="rgba(91,227,198,0.6)"; ctx.shadowBlur=8;
+      ctx.fill(); ctx.shadowBlur=0;
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  resize();
+  addEventListener("resize", function(){ cancelAnimationFrame(raf); resize(); if(!reduce) frame(); });
+  if(reduce){ frame(); cancelAnimationFrame(raf); /* draw single static frame */ }
+  else { frame(); }
+})();
+</script>
+</body>
+</html>
